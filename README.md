@@ -12,6 +12,8 @@ Supports two modes:
 
 ## How to Setup and Use
 
+On beaver, `nut_server/.env`, `upsd.users` and `upsmon.conf` are rendered from the tracked `.tmpl` file next to it by homeServer's `scripts/bws-render`, with the secrets from Bitwarden Secrets Manager. Change settings in the `.tmpl` and secrets in Bitwarden, then run `sudo ~/Documents/homeServer/scripts/bws-render/bws-render`; don't edit the rendered file by hand. On griz, `nut_client/.env` is rendered the same way.
+
 1. Copy and adapt `.env.example` (choose sim or hw config)
 
 2. Pick a mode in `docker-compose.yaml` under `nut-upsd` → `volumes`. Simulation mode is uncommented by default

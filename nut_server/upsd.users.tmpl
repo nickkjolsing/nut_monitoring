@@ -1,0 +1,13 @@
+# Set the [upsmon] password to match NUT_PASSWORD in .env
+
+# Role: primary. Local monitor on this server + Prometheus exporter. 
+[upsmon]
+        password = {{ bws:nut__NUT_PASSWORD }}
+        upsmon primary
+        instcmds = shutdown.return
+        instcmds = shutdown.stop
+
+# Role: secondary. Used by clients to login. Use in client .env NUT_SECONDARY_PASSWORD
+[upssecondary]
+        password = {{ bws:shared__NUT_SECONDARY_PASSWORD }}
+        upsmon secondary
