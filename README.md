@@ -12,7 +12,7 @@ Supports two modes:
 
 ## How to Setup and Use
 
-On beaver, `nut_server/.env`, `upsd.users` and `upsmon.conf` are rendered from the tracked `.tmpl` file next to it by homeServer's `scripts/bws-render`, with the secrets from Bitwarden Secrets Manager. Change settings in the `.tmpl` and secrets in Bitwarden, then run `sudo ~/Documents/homeServer/scripts/bws-render/bws-render`; don't edit the rendered file by hand. On griz, `nut_client/.env` is rendered the same way.
+On beaver, `nut_server/.env`, `upsd.users` and `upsmon.conf` are rendered from the tracked `.tmpl` file next to it by homeServer's `scripts/bws-render`, with the secrets from Bitwarden Secrets Manager. Change settings in the `.tmpl` and secrets in Bitwarden, then run `sudo ~/Documents/homeServer/scripts/bws-render/bws-render`; don't edit the rendered file by hand. On griz, `nut_client/.env` is rendered the same way. The HexOS NAS runs its own `nut-client` container whose `.env` is set by hand: when `shared__NUT_SECONDARY_PASSWORD` changes, update `NUT_SECONDARY_PASSWORD` there too and recreate it, or the NAS can't log in and won't get the shutdown signal.
 
 1. Copy and adapt `.env.example` (choose sim or hw config)
 
